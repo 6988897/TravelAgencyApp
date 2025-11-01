@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TheOrangeSun.by — Турагентство «Оранжевое солнце»</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="common.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div id="header-container"></div>
+  </div>
+
+  <main>
+  
+
+
+    <section class="section container" id="catalog-section">
+      <h2>Популярные туры</h2>
+      <div id="catalog"></div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+ 
+
+ 
+  <script>
+    const data = [
+      {
+        country: "Турция",
+        items: [
+          { title: "Отель Best Western Plus", subtitle: "The President", address: "Civağlu, Tiyatro Caddesi 25 Beyazıt, Fatih", price: "от 6005 руб.", rating: 4, image: "фото_отеля.png" },
+          { title: "Отель Best Western Plus", subtitle: "The President", address: "Civağlu, Tiyatro Caddesi 25 Beyazıt, Fatih", price: "от 6005 руб.", rating: 4, image: "фото_отеля.png" },
+          { title: "Отель Best Western Plus", subtitle: "The President", address: "Civağlu, Tiyatro Caddesi 25 Beyazıt, Fatih", price: "от 6005 руб.", rating: 4, image: "фото_отеля.png" },
+        ]
+      },
+      {
+        country: "Египет",
+        items: [
+          { title: "Отель Best Western Plus", subtitle: "The President", address: "Civağlu, Tiyatro Caddesi 25 Beyазıt, Fatih", price: "от 6005 руб.", rating: 4, image: "фото_отеля.png" },
+          { title: "Отель Best Western Plus", subtitle: "The President", address: "Civağlu, Tiyatro Caddesi 25 Beyазıt, Fatih", price: "от 6005 руб.", rating: 4, image: "фото_отеля.png" },
+        ]
+      },
+      {
+        country: "Арабские Эмираты",
+        items: [
+          { title: "Отель Best Western Plus", subtitle: "The President", address: "Civağlu, Tiyatro Caddesi 25 Beyазıt, Fatih", price: "от 6005 руб.", rating: 4, image: "фото_отеля.png" },
+          { title: "Отель Best Western Plus", subtitle: "The President", address: "Civağlu, Tiyatro Caddesi 25 Beyазıt, Fatih", price: "от 6005 руб.", rating: 4, image: "фото_отеля.png" },
+        ]
+      }
+    ];
+
+    const starSVG = (fill) => `
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z" fill="${fill}"/>
+      </svg>`;
+
+    function createCard(item){
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <img class="card__img" src="${item.image}" alt="${item.title} ${item.subtitle}"/>
+        <div class="stars" aria-label="Рейтинг ${item.rating} из 5">
+          ${Array.from({length:5}, (_,i)=> i < item.rating ? starSVG('#ffc107') : starSVG('#e0e0e0')).join('')}
+        </div>
+        <div class="hotel-title">${item.title}</div>
+        <div class="hotel-sub">${item.subtitle}</div>
+        <div class="hotel-place">
+          <svg class="place-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z" fill="#6b6b6b"/></svg>
+          ${item.address}
+        </div>
+        <div class="card__footer">
+          <div class="price">${item.price}</div>
+          <a class="btn" href="detalsTrour.html">Подробнее</a>
+        </div>`;
+      return card;
+    }
+
+    function createGrid(items){
+      const grid = document.createElement('div');
+      grid.className = 'grid';
+      items.forEach(h => grid.appendChild(createCard(h)));
+      return grid;
+    }
+
+    function renderCatalog(){
+      const root = document.getElementById('catalog');
+      root.innerHTML = '';
+      data.forEach(section => {
+        const h3 = document.createElement('h3');
+        h3.textContent = section.country;
+        root.appendChild(h3);
+        root.appendChild(createGrid(section.items));
+      });
+    }
+
+    renderCatalog();
+  </script>
+</body>
+</html>

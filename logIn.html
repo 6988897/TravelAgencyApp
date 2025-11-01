@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход в систему</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="common.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div id="header-container"></div>
+
+    <div class="auth-container">
+      <h2>Вход в систему</h2>
+      <form action="#" method="post">
+        <div class="form-group">
+          <label for="username">Логин</label>
+          <input type="email" id="username" class="form-control" placeholder="xxxxx@xxxxxxxx.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Пароль</label>
+          <input type="password" id="password" class="form-control" placeholder="***********" required>
+        </div>
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" class="checkbox-input">
+            Запомнить меня
+          </label>
+        </div>
+        <button type="submit" class="btn-primary">Войти</button>
+        <div class="auth-note">
+          <a href="register.html">Регистрация</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="footer-container"></div>
+</body>
+</html>

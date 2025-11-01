@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TheOrangeSun.by — Поиск туров</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="common.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div id="header-container"></div>
+  </div>
+
+ 
+  <section class="searchbar">
+    <div class="container">
+      <form class="searchbar__form" action="#" method="get">
+        <div class="field">
+          <span class="field__label">Город вылета</span>
+          <input type="text" name="departureCity" placeholder="Минск">
+        </div>
+
+        <div class="field">
+          <span class="field__label">Страна</span>
+          <input type="text" name="country" placeholder="Турция">
+        </div>
+
+        <div class="field">
+          <span class="field__label">Даты вылета</span>
+          <input type="date" name="departureDate">
+        </div>
+
+        <div class="field field--short">
+          <span class="field__label">Ночей</span>
+          <input type="number" name="nights" min="1" placeholder="7">
+        </div>
+
+        <div class="field" id="travellersField">
+          <span class="field__label">Туристы</span>
+          <button class="trav-btn" type="button" id="travBtn">
+            <span id="travText">1 путешественник</span>
+          </button>
+          <div class="trav-drop" id="travDrop">
+            <button type="button" class="ctr" data-delta="-1">−</button>
+            <span id="travCount">1</span>
+            <button type="button" class="ctr" data-delta="+1">+</button>
+          </div>
+          <input type="hidden" name="travellers" id="travellers" value="1">
+        </div>
+
+        <button class="btn-dark searchbar__submit" type="submit">НАЙТИ ТУР</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="search-main">
+    <div class="container search-container">
+      <aside class="filters">
+        <div class="filters-header">
+          <h3>Фильтры</h3>
+          <button class="filters-toggle" id="filtersToggle">▼</button>
+        </div>
+        <div class="filters-content" id="filtersContent">
+          <div class="filter-group">
+            <h4>Класс отеля</h4>
+            <select>
+              <option>Любой</option><option>3★</option><option>4★</option><option>5★</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <h4>Курорт</h4>
+            <select><option>Любой</option><option>Анталия</option><option>Стамбул</option></select>
+          </div>
+
+          <div class="filter-group">
+            <h4>Тип проживания</h4>
+            <select><option>Любой</option><option>Отель</option><option>Апартаменты</option></select>
+          </div>
+
+          <div class="filter-group">
+            <h4>Питание</h4>
+            <select>
+              <option>Любое</option><option>Завтрак</option><option>Полупансион</option><option>Всё включено</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <h4>Рейтинг отеля</h4>
+            <select><option>3.5+</option><option>4.0+</option><option>4.5+</option></select>
+          </div>
+
+          <div class="filter-group">
+            <h4>Бюджет (BYN)</h4>
+            <div class="range">
+              <input type="number" placeholder="от">
+              <input type="number" placeholder="до">
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label><input type="checkbox"> Только чартер</label>
+          </div>
+
+          <button class="filter-btn">Применить фильтры</button>
+        </div>
+      </aside>
+
+     
+      <section class="results">
+        <h2>Результаты поиска</h2>
+
+        <div class="tour-card">
+          <img src="фото_отеля.png" alt="Отель">
+          <div class="tour-info">
+            <h4>CVK Park Bosphorus Hotel Istanbul</h4>
+            <p>Стамбул, Турция</p>
+            <div class="price">от 450 BYN / ночь</div>
+            <button class="tour-btn">Подробнее</button>
+          </div>
+        </div>
+
+        <div class="tour-card">
+          <img src="фото_отеля.png" alt="Отель">
+          <div class="tour-info">
+            <h4>Eresin Hotels Sultanahmet</h4>
+            <p>Стамбул, Турция</p>
+            <div class="price">от 380 BYN / ночь</div>
+            <button class="tour-btn">Подробнее</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script>
+   const btn = document.getElementById('travBtn');
+    const drop = document.getElementById('travDrop');
+    const countEl = document.getElementById('travCount');
+    const val = document.getElementById('travellers');
+    const text = document.getElementById('travText');
+
+    btn.addEventListener('click', () => drop.classList.toggle('open'));
+    drop.addEventListener('click', (e) => {
+      if (!e.target.dataset.delta) return;
+      let c = parseInt(countEl.textContent, 10);
+      c += e.target.dataset.delta === '+1' ? 1 : -1;
+      if (c < 1) c = 1;
+      countEl.textContent = c;
+      val.value = c;
+      text.textContent = c + ' путешественник' + (c === 1 ? '' : 'а');
+    });
+    document.addEventListener('click', (e)=> {
+      if (!document.getElementById('travellersField').contains(e.target)) drop.classList.remove('open');
+    });
+
+
+    const filtersToggle = document.getElementById('filtersToggle');
+    const filtersContent = document.getElementById('filtersContent');
+    
+    filtersToggle.addEventListener('click', () => {
+      filtersContent.classList.toggle('active');
+      filtersToggle.textContent = filtersContent.classList.contains('active') ? '▲' : '▼';
+    });
+  </script>
+</body>
+</html>
